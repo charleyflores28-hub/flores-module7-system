@@ -1,5 +1,31 @@
-# Vue 3 + Vite
+# 📚 Book Management System
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+**Student Name:** Charley Clyde Flores  
+**Section:** [Your Section]  
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## System Description
+This is a frontend prototype for the Library Management System proposed in Module 6.  
+**Selected Entity:** Books
+
+## Features
+- ✅ Add new books
+- ✅ View all books in a table
+- ✅ Edit existing books
+- ✅ Delete books with confirmation
+- ✅ Search by title, author, or ID
+- ✅ Form validation (required fields)
+- ✅ Data persists after refresh (localStorage)
+- ✅ Responsive design (works on mobile & desktop)
+
+## Technologies Used
+- Vue.js 3 + Vite
+- Tailwind CSS v4
+- JavaScript
+- localStorage
+- Git + GitHub
+- GitHub Actions (CI)
+
+## How to Run
+```bash
+npm install
+npm run dev
