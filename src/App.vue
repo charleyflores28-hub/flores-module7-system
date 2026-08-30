@@ -40,12 +40,18 @@ function saveToStorage() {
 
 function handleSave(bookData) {
   if (bookData.id) {
+    // Update existing
     const index = records.value.findIndex(r => r.id === bookData.id)
     if (index !== -1) {
       records.value[index] = { ...bookData }
     }
     editingBook.value = null
   } else {
+    // Add new — FIX: Check for duplicate Book ID
+    if (records.value.some(r => r.bookId === bookData.bookId)) {
+      alert('A book with this ID already exists!')
+      return
+    }
     const newBook = {
       id: Date.now(),
       bookId: bookData.bookId,
