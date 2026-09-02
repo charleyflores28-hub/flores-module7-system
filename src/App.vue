@@ -7,8 +7,34 @@
         @save="handleSave" 
         @cancel="cancelEdit" 
       />
+      
+      <!-- NEW: Status Filter -->
+      <div class="bg-white rounded-xl shadow-md p-4 mb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="relative w-full sm:w-80">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+          <input 
+            v-model="searchTerm" 
+            type="text" 
+            placeholder="Search by title, author, or ID..."
+            class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+          />
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="text-sm text-gray-600 font-medium">Filter by Status:</label>
+          <select v-model="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+            <option value="All">All</option>
+            <option value="Available">Available</option>
+            <option value="Borrowed">Borrowed</option>
+            <option value="Reserved">Reserved</option>
+          </select>
+        </div>
+        <div class="text-sm text-gray-600">
+          📊 Showing: <span class="font-bold text-blue-600 text-lg">{{ filteredRecords.length }}</span> of {{ records.length }}
+        </div>
+      </div>
+
       <RecordList 
-        :records="records" 
+        :records="filteredRecords" 
         @edit="startEdit" 
         @delete="deleteRecord" 
       />
@@ -18,7 +44,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import RecordForm from './components/RecordForm.vue'
 import RecordList from './components/RecordList.vue'
@@ -26,6 +52,8 @@ import AppFooter from './components/AppFooter.vue'
 
 const records = ref([])
 const editingBook = ref(null)
+const searchTerm = ref('')
+const statusFilter = ref('All') // NEW: Status filter state
 
 onMounted(() => {
   const saved = localStorage.getItem('module7-books')
@@ -38,16 +66,36 @@ function saveToStorage() {
   localStorage.setItem('module7-books', JSON.stringify(records.value))
 }
 
+// NEW: Computed filtered records
+const filteredRecords = computed(() => {
+  let result = records.value
+
+  // Status filter
+  if (statusFilter.value !== 'All') {
+    result = result.filter(r => r.status === statusFilter.value)
+  }
+
+  // Search filter
+  const keyword = searchTerm.value.toLowerCase().trim()
+  if (keyword) {
+    result = result.filter(r => 
+      r.title.toLowerCase().includes(keyword) ||
+      r.author.toLowerCase().includes(keyword) ||
+      r.bookId.toLowerCase().includes(keyword)
+    )
+  }
+
+  return result
+})
+
 function handleSave(bookData) {
   if (bookData.id) {
-    // Update existing
     const index = records.value.findIndex(r => r.id === bookData.id)
     if (index !== -1) {
       records.value[index] = { ...bookData }
     }
     editingBook.value = null
   } else {
-    // Add new — FIX: Check for duplicate Book ID
     if (records.value.some(r => r.bookId === bookData.bookId)) {
       alert('A book with this ID already exists!')
       return
