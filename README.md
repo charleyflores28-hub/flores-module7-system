@@ -29,3 +29,31 @@ This is a frontend prototype for the Library Management System proposed in Modul
 ```bash
 npm install
 npm run dev
+
+## Module 9 - Software Evolution
+
+### Change Request: CR-M9-01
+- **Type:** Perfective Maintenance
+- **Change:** Added Status Filter to record list
+- **Version:** 1.1.0
+
+### What Changed
+- Added a "Filter by Status" dropdown above the record table
+- Table now shows "Showing X of Y" count
+- Empty state updated for filtered results
+
+### What Remained Stable
+- All CRUD operations
+- Search, validation, delete confirmation
+- localStorage persistence
+- Responsive design
+- All Module 8 tests still pass
+
+### Test Results
+- 12 manual test cases: All Passed
+- Vitest automated tests: 11/11 Passed
+- Build: Successful
+- CI: Green checkmark
+    
+### Release Notes
+See PDF report for full release notes.
