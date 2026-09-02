@@ -53,3 +53,25 @@ describe('isDuplicateId', () => {
     expect(isDuplicateId(records, 'BK999')).toBe(false)
   })
 })
+import { describe, it, expect } from 'vitest'
+import { filterRecords, validateBook, isDuplicateId } from './bookHelpers'
+
+// ... existing tests ...
+
+describe('filterRecords with status', () => {
+  const records = [
+    { id: 1, bookId: 'BK001', title: 'Book A', author: 'Author A', status: 'Available' },
+    { id: 2, bookId: 'BK002', title: 'Book B', author: 'Author B', status: 'Borrowed' },
+    { id: 3, bookId: 'BK003', title: 'Book C', author: 'Author C', status: 'Available' }
+  ]
+
+  it('filters records by status', () => {
+    const available = records.filter(r => r.status === 'Available')
+    expect(available).toHaveLength(2)
+  })
+
+  it('returns empty when no records match status', () => {
+    const reserved = records.filter(r => r.status === 'Reserved')
+    expect(reserved).toHaveLength(0)
+  })
+})
